@@ -1,83 +1,70 @@
-# TP : Cartographie, visualisation géospatiale et data storytelling avec D3.js
+# Où sont les opportunités ?
 
-« Où sont les opportunités ? Emploi, éducation, compétences et inégalités géographiques en Mauritanie. »
-M2 Data Engineering & Machine Learning, cours *Data storytelling* (2026–2027). Durée : 3 heures.
+**Emploi, éducation et inégalités géographiques en Mauritanie : cartographie et data storytelling avec D3.js**
 
-L'énoncé complet est **`TP_SIG_D3.pdf`**. Ce fichier explique seulement comment ouvrir et lancer le TP.
+Hafsa Bilal · Matricule 22067 · M2 Data Engineering & Machine Learning, cours *Data storytelling* (2026-2027)
 
-## Ce qu'il faut
+L'énoncé complet est dans [`TP_SIG_D3.pdf`](TP_SIG_D3.pdf). Le rapport est dans [`rapport.md`](rapport.md), et les captures dans [`captures/`](captures/).
 
-- Un navigateur récent (Chrome, Edge ou Firefox) et sa console (F12).
-- VS Code avec l'extension **Live Server** (comme au TD 3), **ou** Python 3 pour lancer un petit serveur.
-- Python 3 pour l'outil d'audit des jointures (`tools/audit_join.py`, bibliothèque standard uniquement).
-- Pas besoin d'internet : D3.js 7.9.0 est fourni dans `lib/`.
+## Lancer le projet
 
-## Rendre son travail
+Les pages lisent les fichiers de `data/`. Ouvertes par un double-clic (adresse `file://`), elles ne fonctionnent pas : il faut un serveur local lancé **à la racine du dépôt**.
 
-1. Créez votre dépôt GitHub à partir de celui-ci (bouton *Use this template* s'il est proposé), ou créez un dépôt vide et envoyez-y tout le dossier.
-2. Travaillez dans `starter/`, rédigez `rapport.md`, rangez vos captures dans `captures/`.
-3. Avant la fin de la séance, collez **en commentaire** de la remise le **lien de votre dépôt GitHub** (code et captures). Dans les 48 heures, remettez le **PDF** `rapport_NOM.pdf` (rapport et captures). Détail : section 10 de l'énoncé.
-4. Bonus E : déployez avec GitHub Pages (*Settings, Pages*).
-
-## Lancer le TP
-
-Les pages lisent des fichiers dans `data/`. Ouvertes par un double-clic (adresse `file://`), le navigateur bloque ces lectures : **il faut un serveur local, lancé à la racine du dossier `TP_SIG_D3`**.
-
-Avec Python :
-
-```
-cd TP_SIG_D3
-python -m http.server 8000        # Windows : py -m http.server 8000
+```bash
+python -m http.server 8000
 ```
 
-Puis, dans le navigateur :
+Sous Windows : `py -m http.server 8000`. Avec VS Code, on peut aussi utiliser *Live Server* (bouton *Go Live*, port 5500 en général).
 
-| Page | Adresse |
-|---|---|
-| Votre carte (partie 1) | http://localhost:8000/starter/partie1.html |
-| Votre récit (partie 2) | http://localhost:8000/starter/partie2.html |
+| Page | Adresse locale | Contenu |
+|---|---|---|
+| Accueil | http://localhost:8000/ | Liens vers les pages |
+| Partie 1 : la carte | http://localhost:8000/starter/partie1.html | Jointures, indicateur, classification, carte publiable |
+| Partie 2 : le récit | http://localhost:8000/starter/partie2.html | Carte et classement liés, survol, sélection, contre-exemple |
+| Démonstration de mise en page | http://localhost:8000/exemple/partie1.html | Carte sur un instantané fixe, deux classifications |
+| Démonstration de récit | http://localhost:8000/exemple/partie2.html | Parcours en trois étapes |
 
-Avec Live Server : ouvrez le **dossier** `TP_SIG_D3` dans VS Code, cliquez sur *Go Live* et remplacez `8000` par le port affiché (souvent `5500`).
+Gardez la console ouverte (F12) : les contrôles de jointure s'y affichent.
 
-Audit des jointures, dans un terminal à la racine :
+## Vérifier les jointures
 
-```
+```bash
 python tools/audit_join.py
+```
+
+```bash
 python tools/audit_join.py --table-de-correspondance starter/table_correspondance.csv
 ```
 
-## Structure
+Résultat attendu après correspondance : 15 wilayas jointes, aucune sans donnée, aucune clé en double.
+
+## Structure du dépôt
 
 ```
-TP_SIG_D3/
-├── TP_SIG_D3.pdf                  énoncé
-├── starter/                       votre point de départ : partie1.* et partie2.*
-├── data/
-│   ├── DATA_DICTIONARY.md         sources, années, définitions, unités : à lire d'abord
-│   ├── dataset.csv                recensement 2023 (RGPH), par wilaya
-│   ├── geographic_data.geojson    limites des 15 wilayas (WGS 84, RFC 7946)
-│   ├── eds_2019_2021_regions.csv  enquête EDS 2019-2021, par région d'enquête
-│   ├── bac_2025_2026_wilaya.csv   résultats du bac, par wilaya et par année
-│   ├── etablissements_enseignement_osm.geojson   établissements OpenStreetMap
-│   ├── bonus/                     fichier du bonus D
-│   ├── interim/                   agrégat intermédiaire du bac
-│   └── raw/                       fichiers bruts téléchargés (sources)
-├── lib/                           d3.v7.9.0.min.js, jenks.js, geo_utils.js
-├── tools/                         audit_join.py (audit des jointures)
-├── scripts/aggregate_bac.py       agrégation du bac (fichiers individuels non distribués)
-└── resources/useful_links.md      liens vérifiés
+├── TP_SIG_D3.pdf              énoncé
+├── rapport.md                 rapport (source du PDF rendu)
+├── captures/                  carte.png, carte_methode2.png, recit_ordinateur.png, recit_telephone.png
+├── starter/
+│   ├── partie1.html, partie1.js   partie 1 : la carte des opportunités
+│   ├── partie2.html, partie2.js   partie 2 : le récit interactif
+│   ├── carte.js                   mise en page de la carte (tâche 1.6)
+│   └── table_correspondance.csv   correspondance des noms de wilayas (tâche 1.2)
+├── exemple/                   démonstration de mise en page sur un instantané fixe
+├── data/                      données du TP (voir data/DATA_DICTIONARY.md)
+├── lib/                       D3.js 7.9.0, jenks.js, geo_utils.js
+├── tools/audit_join.py        audit des jointures
+├── scripts/aggregate_bac.py   agrégation des résultats du bac
+└── resources/useful_links.md  liens de référence
 ```
 
-## Sources des données
+## Données
 
-Détails, URL, licences et définitions : `data/DATA_DICTIONARY.md`.
+Détails, URL, licences et définitions : [`data/DATA_DICTIONARY.md`](data/DATA_DICTIONARY.md).
 
-- **Recensement 2023** : ANSADE, RGPH 2023, « Indicateurs démographiques et socioéconomiques niveau Wilayas ».
-- **Limites** : COD-AB Mauritanie v03, ANSADE / OCHA, via HDX (CC BY-IGO).
-- **EDS 2019-2021** : Enquête démographique et de santé, indicateurs régionaux lus avec l'API du DHS Program.
+- **Recensement 2023** : ANSADE, RGPH 2023, indicateurs par wilaya.
+- **Limites administratives** : COD-AB Mauritanie v03, ANSADE / OCHA, via HDX (CC BY-IGO).
+- **EDS 2019-2021** : Enquête démographique et de santé, indicateurs régionaux (DHS Program).
 - **Bac 2025-2026** : dépôt public `binorassocies/rimdata` (GPL-3.0), agrégé par wilaya.
 - **Établissements d'enseignement** : © contributeurs OpenStreetMap (ODbL), export HOT via HDX.
-- **Bonus D** : population 2022 projetée, HDX COD-PS (CC BY-IGO).
-- **Chiffres nationaux de comparaison** (`data/raw/`) : ANSADE (enquête emploi T3 2026), ILOSTAT, Banque mondiale.
-
-Toutes les valeurs sont réelles. Aucune donnée n'est synthétique ou estimée par l'équipe pédagogique.
+- **Population 2022 (bonus D)** : projection HDX COD-PS (CC BY-IGO).
+- **Chiffres nationaux de comparaison** (`data/raw/`) : ANSADE, ILOSTAT, Banque mondiale.
